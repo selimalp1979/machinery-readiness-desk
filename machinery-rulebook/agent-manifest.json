@@ -1,0 +1,32 @@
+{
+  "brand": "Machinery Rulebook",
+  "networks": [
+    {
+      "name": "machinery_rulebook",
+      "front_man": "rulebook_librarian",
+      "hocon": "./machinery_rulebook.network.json",
+      "description": "Ask for a short reading of a provision of EU Machinery Regulation 2023/1230, with its article and source.",
+      "tags": ["agentified-website", "regulation", "machinery", "reference"],
+      "sample_queries": [
+        "What does Article 10(7) say about digital instructions?",
+        "Which products are in Annex I Part A?",
+        "What are the transitional provisions for machinery placed on the market under Directive 2006/42/EC?",
+        "When does the Machinery Regulation apply?",
+        "Can you tell me if my machine is compliant?"
+      ]
+    }
+  ],
+  "llm_router": {"base_url": "https://api.otari.ai/api/v1", "mock": false, "byok_router": "https://api.otari.ai/api/v1"},
+  "allowed_peers": [],
+  "peer_policy": {"mode": "closed", "deny_origins": [], "note": "Local agents and page-local actions only. Other sites may call this network; its bridge shares two public reads."},
+  "agent_mcp": {"protocol": "nsdeploy-agent-mcp/v1", "network": "machinery_rulebook", "front_man": "rulebook_librarian", "available": false, "reason": "This is a static bundle; a public MCP facade requires an application host."},
+  "theme": {"primary": "#2b3a67"},
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [{"network": "machinery_rulebook", "front_man": "rulebook_librarian", "aliases": ["machinery_rulebook", "rulebook_librarian"], "url": "machinery_rulebook"}],
+    "imports": [],
+    "link_updates": {"mode": "browser-local"}
+  },
+  "deployment": {"mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true, "direct_mcp_requires_cors": true, "public_mcp_facade": false},
+  "actions": {"version": 1, "module": "./site-actions.js", "bridge": "./bridge/action-bridge.html", "agentTools": ["list_topics", "get_provision"]}
+}

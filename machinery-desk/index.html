@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Machinery Readiness Desk: check scope, Annex I category, conformity procedure and instructions gaps under EU Machinery Regulation 2023/1230 before it applies on 20 January 2027.">
+    <title>Machinery Readiness Desk · EU Regulation 2023/1230</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#">Machinery <span>Readiness Desk</span></a>
+      <nav aria-label="Main navigation"><a href="#check">Check a product</a><a href="#list">Readiness list</a><a href="#dates">Key dates</a><a href="#assistant">Ask the desk</a></nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">EU Machinery Regulation (EU) 2023/1230</p>
+        <h1 id="welcome">Is your machine ready for 20 January 2027?</h1>
+        <p id="countdown" class="countdown"></p>
+        <p id="about-note">For machinery makers, especially small exporters of agricultural machinery: pick a product kind, answer four questions and see whether the Regulation applies, which Annex I category it falls in, which conformity assessment modules are allowed, whether a notified body is needed, and which instruction contents from Annex III 1.7.4.2 are still missing. Every answer names its article.</p>
+        <p id="advice-note" class="note">A reading aid based on the consolidated text 02023R1230-20260727 on EUR-Lex, read on 11 December 2026. It is not legal advice; confirm your procedure with a notified body or the official text.</p>
+      </section>
+      <div class="layout">
+        <section id="check" aria-labelledby="check-heading">
+          <h2 id="check-heading">Check a product</h2>
+          <form id="product-form">
+            <label for="product-name">Product name or model</label>
+            <input id="product-name" name="name" maxlength="80" required>
+            <label for="product-kind">Product kind</label>
+            <select id="product-kind" name="kind"></select>
+            <fieldset>
+              <legend>About this product</legend>
+              <label><input id="flag-harmonised" type="checkbox"> Built fully to harmonised standards or common specifications specific to its category, covering all relevant requirements</label>
+              <label><input id="flag-before" type="checkbox"> Some units were placed on the EU market under Directive 2006/42/EC before 20 January 2027</label>
+              <label><input id="flag-consumers" type="checkbox"> Non-professional users can be expected to use it</label>
+              <label><input id="flag-digital" type="checkbox"> Instructions will be supplied in digital form</label>
+            </fieldset>
+            <details>
+              <summary>Instructions contents: Annex III 1.7.4.2(1), items (a) to (x)</summary>
+              <ol id="instruction-items" class="items"></ol>
+            </details>
+            <div class="buttons">
+              <button id="check-button" type="button">Check only</button>
+              <button id="add-button" type="submit">Add to readiness list</button>
+            </div>
+            <p id="form-status" role="status"></p>
+          </form>
+          <div id="check-result" class="result" aria-live="polite"></div>
+        </section>
+        <section id="list" aria-labelledby="list-heading">
+          <h2 id="list-heading">Readiness list</h2>
+          <p id="privacy-note" class="note">The list stays in this browser tab. Nothing is sent anywhere unless you use the assistant, and then only to the AI provider you choose. Partner sites never see this list.</p>
+          <p id="empty-list">No products yet. Check a product and add it here.</p>
+          <table>
+            <thead><tr><th>Product</th><th>Category</th><th>Notified body</th><th>Missing instruction items</th><th></th></tr></thead>
+            <tbody id="readiness-rows"></tbody>
+          </table>
+          <form id="report-form">
+            <label for="report-title">Report title</label>
+            <input id="report-title" name="title" maxlength="80" placeholder="Such as: 2027 tillage range">
+            <button id="report-button" type="submit">Issue readiness report</button>
+            <p id="report-status" role="status"></p>
+          </form>
+          <ol id="reports" class="reports"></ol>
+        </section>
+      </div>
+      <section id="dates" aria-labelledby="dates-heading">
+        <h2 id="dates-heading">Key dates</h2>
+        <ul id="key-dates"></ul>
+      </section>
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the desk</h2>
+        <p>Ask in plain words, such as whether a PTO shaft needs a notified body. The assistant checks products with the same rules as the form, adds them to your readiness list, issues the report after you confirm, and can ask the Machinery Rulebook, a separate site, for the wording of an article.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+    <footer>Machinery Readiness Desk · built for the Open Agentic Web · Source: EUR-Lex, Regulation (EU) 2023/1230</footer>
+  </body>
+</html>

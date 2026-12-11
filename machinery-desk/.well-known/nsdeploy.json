@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "machinery_desk",
+      "front_man": "readiness_desk",
+      "aliases": [
+        "machinery_desk",
+        "readiness_desk"
+      ],
+      "url": "machinery_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

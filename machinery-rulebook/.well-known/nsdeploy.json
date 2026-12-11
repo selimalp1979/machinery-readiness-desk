@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "machinery_rulebook",
+      "front_man": "rulebook_librarian",
+      "aliases": [
+        "machinery_rulebook",
+        "rulebook_librarian"
+      ],
+      "url": "machinery_rulebook"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

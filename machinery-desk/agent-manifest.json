@@ -1,0 +1,60 @@
+{
+  "brand": "Machinery Readiness Desk",
+  "networks": [
+    {
+      "name": "machinery_desk",
+      "front_man": "readiness_desk",
+      "hocon": "./machinery_desk.network.json",
+      "description": "Ask whether EU Machinery Regulation 2023/1230 applies to a product, which procedure it needs and which instruction contents are missing.",
+      "tags": ["agentified-website", "regulation", "machinery", "compliance"],
+      "sample_queries": [
+        "Does a PTO drive shaft with its guard need a notified body under the new Machinery Regulation?",
+        "Add our seed drill SD-300 to the readiness list; it is sold to farmers with digital instructions.",
+        "Our manual covers items a to m. Which instruction contents are still missing?",
+        "Issue the readiness report for the 2027 tillage range.",
+        "Can you file our EU declaration of conformity with the authorities?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": ["http://localhost:8081"],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page actions, plus the Machinery Rulebook in allowed_peers after the visitor agrees on a card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "machinery_desk",
+    "front_man": "readiness_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {"primary": "#1f4e3d"},
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {"network": "machinery_desk", "front_man": "readiness_desk", "aliases": ["machinery_desk", "readiness_desk"], "url": "machinery_desk"}
+    ],
+    "imports": [],
+    "link_updates": {"mode": "browser-local"}
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_desk_state", "assess_product", "check_instructions", "add_product", "remove_product", "issue_report"]
+  }
+}
