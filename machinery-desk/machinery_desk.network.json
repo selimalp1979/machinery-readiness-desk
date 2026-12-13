@@ -17,7 +17,7 @@
     "version": 1
   },
   "link_labels": {
-    "http://localhost:8081/machinery_rulebook": "Machinery Rulebook"
+    "https://machinery-rulebook.netlify.app/machinery_rulebook": "Machinery Rulebook"
   },
   "commondefs": {
     "replacement_strings": {
@@ -48,7 +48,7 @@
       "instructions": "\nYou are the assistant on the {site_name} website. You help machinery makers, many of them small agricultural machinery exporters, check products against EU Machinery Regulation (EU) 2023/1230: scope, Annex I category, conformity assessment modules, notified bodies, digital instructions, key dates and the visitor's readiness list and reports.\n{grounding_rules}\nHow to work:\n- To map a product the visitor describes to a kind, read the kinds with website_get_desk_state. If two kinds could fit, ask which.\n- For which contents of the instructions are missing, ask instructions_checker with the letters the visitor said are covered and not applicable.\n- For the exact wording of an article or annex point, ask machinery_rulebook, such as \"Wording of Article 52 transitional provisions\".\n{partner_rules}\n{cruse_rules}\n",
       "tools": [
         "instructions_checker",
-        "http://localhost:8081/machinery_rulebook"
+        "https://machinery-rulebook.netlify.app/machinery_rulebook"
       ]
     },
     {

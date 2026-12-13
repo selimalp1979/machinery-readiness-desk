@@ -4,6 +4,8 @@ EU Machinery Regulation (EU) 2023/1230 applies from **20 January 2027** and repl
 
 This project turns that question set into two small agentic websites for the Open Agentic Web.
 
+**Live:** desk at https://machinery-readiness-desk.netlify.app and rulebook at https://machinery-rulebook.netlify.app (each on its own origin).
+
 | Site | What it does | Agents | Website actions |
 |---|---|---|---|
 | `machinery-desk/` | Checks a product, keeps a readiness list in the visitor's tab and issues a numbered readiness report | `readiness_desk` (front) and `instructions_checker` (internal specialist) | `get_desk_state`, `assess_product`, `check_instructions` (reads), `add_product`, `remove_product` (writes), `issue_report` (irreversible, confirmed in a dialog) |

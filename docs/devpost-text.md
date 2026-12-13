@@ -26,4 +26,4 @@ Turkish and German pages, more product groups (lifting, agricultural sprayers), 
 
 **Built with:** JavaScript, HTML, CSS, Open Agentic Web runtime, HOCON, EUR-Lex, Claude.
 
-**Links:** live desk URL, live rulebook URL, public repository, demo video (to be added after publishing).
+**Links:** desk https://machinery-readiness-desk.netlify.app, rulebook https://machinery-rulebook.netlify.app, repository https://github.com/selimalp1979/machinery-readiness-desk, demo video (to be added).

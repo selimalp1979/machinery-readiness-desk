@@ -29,7 +29,7 @@ export class App {
    * The partner site the assistant asks for the wording of articles.
    */
   static PARTNERS = [
-    {name: "Machinery Rulebook", url: "http://localhost:8081/", offers: "The wording of the articles and annex points of Regulation (EU) 2023/1230 that this desk uses."},
+    {name: "Machinery Rulebook", url: "https://machinery-rulebook.netlify.app/", offers: "The wording of the articles and annex points of Regulation (EU) 2023/1230 that this desk uses."},
   ];
 
   /**

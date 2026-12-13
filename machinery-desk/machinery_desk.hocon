@@ -25,7 +25,7 @@
     },
 
     "link_labels": {
-        "http://localhost:8081/machinery_rulebook": "Machinery Rulebook"
+        "https://machinery-rulebook.netlify.app/machinery_rulebook": "Machinery Rulebook"
     },
 
     "commondefs": {
@@ -95,7 +95,7 @@ How to work:
 {partner_rules}
 {cruse_rules}
 """,
-            "tools": ["instructions_checker", "http://localhost:8081/machinery_rulebook"]
+            "tools": ["instructions_checker", "https://machinery-rulebook.netlify.app/machinery_rulebook"]
         },
         {
             "name": "instructions_checker",
